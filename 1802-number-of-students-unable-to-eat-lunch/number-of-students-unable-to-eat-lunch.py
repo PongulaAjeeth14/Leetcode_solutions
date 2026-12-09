@@ -1,28 +1,26 @@
 from collections import deque
 
 class Solution:
+
     def countStudents(self, students, sandwiches):
-        queue = deque(students)
+
+        q = deque(students)
 
         i = 0
-        unable = 0
+        attempts = 0
 
-        while queue:
+        while q and attempts < len(q):
 
-            if queue[0] == sandwiches[i]:
+            if q[0] == sandwiches[i]:
 
-                queue.popleft()
+                q.popleft()
                 i += 1
-                unable = 0
+                attempts = 0
 
             else:
 
-                student = queue.popleft()
-                queue.append(student)
+                student = q.popleft()
+                q.append(student)
+                attempts += 1
 
-                unable += 1
-
-                if unable == len(queue):
-                    break
-
-        return len(queue)
+        return len(q)
