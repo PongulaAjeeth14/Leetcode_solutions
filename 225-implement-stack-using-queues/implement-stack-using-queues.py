@@ -1,3 +1,4 @@
+from collections import deque
 class MyStack:
 
     def __init__(self):
@@ -8,10 +9,11 @@ class MyStack:
         self.q.append(x)
         for i in range(len(self.q)-1):
             self.q.append(self.q.popleft())
+
         
 
     def pop(self) -> int:
-        return self.q.popleft()
+       return  self.q.popleft()
         
 
     def top(self) -> int:
