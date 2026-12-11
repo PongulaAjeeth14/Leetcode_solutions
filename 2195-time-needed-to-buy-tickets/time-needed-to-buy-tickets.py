@@ -11,5 +11,7 @@ class Solution:
                 return time
             if tickets[person]>0:
                 q.append(person)
-        return time
+        
+            
+
         
