@@ -1,12 +1,19 @@
+import java.util.*;
 class Solution {
     public int findTheWinner(int n, int k) {
-        return winner(n,k)+1;
-        
-    }
-    public int winner(int n,int k){
-        if(n==1){
-            return 0;
+        ArrayList<Integer>friends= new ArrayList<>();
+        for(int i=1;i<=n;i++){
+            friends.add(i);
         }
-        return (winner(n-1,k)+k)%n;
+        int index=0;
+        while(friends.size()>1){
+            index=(index+k-1)%friends.size();
+            friends.remove(index);
+        }
+        return friends.get(0);
+
+
+
+        
     }
 }
