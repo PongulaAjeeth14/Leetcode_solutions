@@ -14,6 +14,9 @@ class Solution:
 
         if n < 0:
             result = power(x, -n)
-            return 1 / result if result != 0 else float("inf")
+            if result!=0:
+                return 1/result
+            else:
+                return float('inf')
 
         return power(x, n)
