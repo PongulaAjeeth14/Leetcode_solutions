@@ -1,17 +1,15 @@
 class Solution {
     public int numberOfSteps(int num) {
-        int count = 0;
 
-        while (num > 0) {
-            if (num % 2 == 0) {
-                num = num / 2;
-            } else {
-                num = num - 1;
-            }
+        // Base case
+        if (num == 0)
+            return 0;
 
-            count++;
-        }
+        // Even number
+        if (num % 2 == 0)
+            return 1 + numberOfSteps(num / 2);
 
-        return count;
+        // Odd number
+        return 1 + numberOfSteps(num - 1);
     }
 }
